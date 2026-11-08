@@ -6,7 +6,7 @@
 [![Follow on Telegram](https://img.shields.io/badge/Follow%20on-Telegram-brightgreen.svg)](https://t.me/unftp)  
 
 
-A [libunftp](https://github.com/bolcom/libunftp) back-end that exposes the contents of ISO 9660 files — such as CD-ROM and DVD images — over FTP or FTPS.
+A [libunftp](https://github.com/Cloudinvoke/libunftp) backend that exposes the contents of ISO 9660 files — such as CD-ROM and DVD images — over FTP or FTPS.
 
 This crate allows FTP clients to connect and browse ISO images as if they were regular FTP file systems. Files can be downloaded, but modification operations (upload, delete, rename, etc.) are intentionally disabled for read-only access.
 
@@ -30,8 +30,8 @@ Add the `libunftp`, `unftp-sbe-iso` and `tokio` crates to your project's depende
 
 ```toml
 [dependencies]
-libunftp = "0.21.0"
-unftp-sbe-iso = "0.1"
+libunftp = "0.24.0"
+unftp-sbe-iso = "0.2.1"
 tokio = { version = "1", features = ["full"] }
 ```
 
@@ -55,6 +55,25 @@ async fn main() {
     server.listen(addr).await.unwrap();
 }
 ```
+
+Replace `/path/to/your/image.iso` with an existing ISO image. A runnable example is in
+[`examples/basic.rs`](https://github.com/hannesdejager/unftp-sbe-iso/blob/master/examples/basic.rs).
+
+## Connecting with an FTP client
+
+Start the bundled example with `cargo run --example basic` from the repository root. It serves
+`examples/my.iso` on `127.0.0.1:2121`. In another terminal, connect with an FTP client such as
+[lftp](https://lftp.yar.ru/):
+
+```sh
+lftp -p 2121 localhost
+lftp> ls
+lftp> get hello.txt
+```
+
+For your own ISO image, replace `hello.txt` with a file in that image. This backend supports
+listing and downloads; uploads and other write operations are currently unavailable.
+
 ## License
 
-Licensed under the [Apache License, Version 2.0](./LICENSE).
+Licensed under the [Apache License, Version 2.0](https://github.com/hannesdejager/unftp-sbe-iso/blob/master/LICENSE).

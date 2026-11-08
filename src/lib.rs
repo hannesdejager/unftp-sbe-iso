@@ -3,12 +3,12 @@
 //!
 //! ## Usage
 //!
-//! Add the `libunftp` and `tokio` crates to your project's dependencies in Cargo.toml:
+//! Add `libunftp`, this backend, and `tokio` to your project's dependencies in Cargo.toml:
 //!
 //! ```toml
 //! [dependencies]
-//! libunftp = "0.20.3"
-//! unftp-sbe-iso = "0.1"
+//! libunftp = "0.24.0"
+//! unftp-sbe-iso = "0.2.1"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -174,6 +174,11 @@ impl<User: UserDetail> StorageBackend<User> for Storage {
         };
         for entry in d.contents() {
             let e = entry.unwrap();
+            // The current and parent directory records become empty names in FTP NLST.
+            let name = e.identifier();
+            if name.is_empty() || name == "." || name == ".." {
+                continue;
+            }
             let size = match &e {
                 DirectoryEntry::Directory(d) => d.header().length as u64,
                 DirectoryEntry::File(f) => f.size() as u64,
@@ -313,5 +318,24 @@ impl Metadata for IsoMeta {
 
     fn uid(&self) -> u32 {
         self.owner
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Storage;
+    use std::path::Path;
+    use unftp_core::{auth::DefaultUser, storage::StorageBackend};
+
+    #[tokio::test]
+    async fn list_omits_dot_directory_records() {
+        let image = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/my.iso");
+        let entries = Storage::new(image).list(&DefaultUser, "/").await.unwrap();
+        assert!(entries.iter().all(|entry| entry.path.file_name().is_some()));
+        assert!(
+            entries
+                .iter()
+                .any(|entry| entry.path == Path::new("hello.txt"))
+        );
     }
 }

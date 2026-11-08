@@ -1,21 +1,23 @@
 [package]
 name = "unftp-sbe-iso"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 description = "ISO file storage backend for libunftp"
 license = "Apache-2.0"
-authors = ["Hannes de Jager <hannes.de.jager@gmail.com>"]
+authors = ["Hannes de Jager <hannes@cloudinvoke.com>"]
 keywords = ["libunftp", "unftp", "ftp", "ftps", "iso"]
 categories = ["network-programming"]
 homepage = "https://github.com/hannesdejager/unftp-sbe-iso"
 repository = "https://github.com/hannesdejager/unftp-sbe-iso"
+documentation = "https://docs.rs/unftp-sbe-iso"
 readme = "README.md"
 
 [dependencies]
-async-trait = "0.1.88"
+async-trait = "0.1.92"
 cdfs = "0.2.3"
-tokio = "1.44.2"
-unftp-core = "0.1.0"
+tokio = "1.54.1"
+unftp-core = "0.1.1"
 
 [dev-dependencies]
-libunftp = "0.23.0"
+libunftp = "0.24.0"
+tokio = { version = "1.54.1", features = ["macros", "rt"] }
