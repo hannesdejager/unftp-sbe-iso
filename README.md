@@ -4,6 +4,7 @@
 [![API Docs](https://docs.rs/unftp-sbe-iso/badge.svg)](https://docs.rs/unftp-sbe-iso)
 [![Crate License](https://img.shields.io/crates/l/unftp-sbe-iso.svg)](https://crates.io/crates/unftp-sbe-iso)
 [![Follow on Telegram](https://img.shields.io/badge/Follow%20on-Telegram-brightgreen.svg)](https://t.me/unftp)  
+[![Ko-fi](https://img.shields.io/badge/donate-ko--fi-red)](https://ko-fi.com/hannesdejager)
 
 
 A [libunftp](https://github.com/Cloudinvoke/libunftp) backend that exposes the contents of ISO 9660 files — such as CD-ROM and DVD images — over FTP or FTPS.
